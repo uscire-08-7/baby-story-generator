@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 台灣寶寶睡前故事</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            color: #e0e0e0;
+            font-size: 1.1em;
+        }
+        
+        .stars {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .story-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+            display: none;
+        }
+        
+        .story-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .story-content {
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.1em;
+            white-space: pre-wrap;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .moon {
+            font-size: 3em;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="moon">🌙</div>
+            <h1>台灣寶寶睡前故事</h1>
+            <div class="stars">✨ ⭐ ✨</div>
+            <p>讓 AI 為你的寶貝說一個溫馨的睡前故事</p>
+        </div>
+        
+        <div class="card">
+            <form id="storyForm">
+                <div class="form-group">
+                    <label for="childName">👶 寶貝的名字</label>
+                    <input type="text" id="childName" placeholder="例如：小明、小美..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">📚 故事主題</label>
+                    <select id="theme">
+                        <option value="可愛的小動物">🐰 可愛的小動物</option>
+                        <option value="勇敢的冒險">🦸 勇敢的冒險</option>
+                        <option value="魔法與夢想">✨ 魔法與夢想</option>
+                        <option value="友誼的力量">🤝 友誼的力量</option>
+                        <option value="台灣夜市">🏮 台灣夜市</option>
+                        <option value="海底世界">🐠 海底世界</option>
+                        <option value="太空探險">🚀 太空探險</option>
+                        <option value="森林精靈">🧚 森林精靈</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" id="generateBtn">
+                    🌟 生成睡前故事 🌟
+                </button>
+            </form>
+            
+            <div id="loadingBox" class="story-box">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>故事媽媽正在編織美夢中... 🌙</p>
+                    <p style="font-size: 0.9em; color: #888; margin-top: 10px;">大約需要 30-60 秒</p>
+                </div>
+            </div>
+            
+            <div id="storyBox" class="story-box">
+                <div class="story-title">🌙 今晚的睡前故事 🌙</div>
+                <div class="story-content" id="storyContent"></div>
+            </div>
+            
+            <div id="errorBox" class="error" style="display: none;"></div>
+        </div>
+        
+        <div class="footer">
+            <p>Powered by TAIDE 🇹🇼 台灣自主研發 AI 模型</p>
+            <p>Made with ❤️ for Taiwan's babies</p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('storyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const childName = document.getElementById('childName').value.trim();
+            const theme = document.getElementById('theme').value;
+            const generateBtn = document.getElementById('generateBtn');
+            const loadingBox = document.getElementById('loadingBox');
+            const storyBox = document.getElementById('storyBox');
+            const storyContent = document.getElementById('storyContent');
+            const errorBox = document.getElementById('errorBox');
+            
+            // 重置顯示
+            loadingBox.classList.add('show');
+            storyBox.classList.remove('show');
+            errorBox.style.display = 'none';
+            generateBtn.disabled = true;
+            generateBtn.textContent = '故事生成中...';
+            
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        child_name: childName,
+                        theme: theme
+                    })
+                });
+                
+                const data = await response.json();
+                
+                loadingBox.classList.remove('show');
+                
+                if (data.success) {
+                    storyContent.textContent = data.story;
+                    storyBox.classList.add('show');
+                } else {
+                    errorBox.textContent = '😢 ' + (data.error || '生成故事時發生錯誤，請稍後再試');
+                    errorBox.style.display = 'block';
+                }
+                
+            } catch (error) {
+                loadingBox.classList.remove('show');
+                errorBox.textContent = '😢 網路連線錯誤，請檢查網路後再試';
+                errorBox.style.display = 'block';
+            }
+            
+            generateBtn.disabled = false;
+            generateBtn.textContent = '🌟 生成睡前故事 🌟';
+        });
+    </script>
+</body>
+</html>
